@@ -1,0 +1,31 @@
+---
+- name: Update apt packages
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install required packages
+  apt:
+    name:
+      - python3
+      - python3-pip
+      - unzip
+      - curl
+      - wget
+    state: present
+
+- name: Install AWS CLI
+  shell: |
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip"
+    unzip -o /tmp/awscliv2.zip -d /tmp
+    /tmp/aws/install --update
+  args:
+    creates: /usr/local/bin/aws
+
+- name: Verify AWS CLI installed
+  command: aws --version
+  register: aws_version
+
+- name: Print AWS CLI version
+  debug:
+    msg: "{{ aws_version.stdout }}"

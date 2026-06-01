@@ -1,0 +1,13 @@
+---
+- name: Configure CI/CD Server with CloudWatch
+  hosts: cicd_server
+  become: yes
+  remote_user: ubuntu
+
+  vars:
+    aws_region: "eu-north-1"
+    cloudwatch_config: "/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json"
+
+  roles:
+    - common
+    - cloudwatch
